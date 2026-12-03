@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentProfile – Platform Profil Mahasiswa</title>
+
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" data-route="home">
+        <span class="logo-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>StudentProfile</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka atau tutup menu navigasi" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-route="home">Home</a></li>
+          <li><a href="#directory" class="nav-link" data-route="directory">Daftar Mahasiswa</a></li>
+          <li><a href="#editor" class="nav-link" data-route="editor">Buat Profil</a></li>
+          <li><a href="#about" class="nav-link" data-route="about">Tentang</a></li>
+        </ul>
+
+        <div class="auth-controls" id="auth-controls">
+          <button type="button" class="btn btn-sm btn-outline" id="open-login-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk
+          </button>
+          <button type="button" class="btn btn-sm btn-primary" id="open-register-btn">
+            <i class="fa-solid fa-user-plus"></i> Daftar
+          </button>
+        </div>
+
+        <div class="user-controls hidden" id="user-controls">
+          <span class="user-pill" id="active-user-badge"></span>
+          <button type="button" class="btn btn-sm btn-outline" id="edit-my-profile-btn">
+            <i class="fa-solid fa-pen-to-square"></i> Profil Saya
+          </button>
+          <button type="button" class="btn btn-sm btn-danger-outline" id="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Keluar
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main class="main-content">
+    <!-- A. HALAMAN HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <span class="pill"><i class="fa-solid fa-earth-asia"></i> Direktori &amp; Portofolio Lintas Universitas</span>
+            <h1>Bangun Profil Mahasiswa Profesional</h1>
+            <p class="hero-desc">
+              StudentProfile adalah platform umum bagi mahasiswa dari berbagai perguruan tinggi untuk membuat, mengelola, mengunggah dokumen portofolio serta sertifikat, dan menampilkan profil akademik secara terstruktur.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="hero-create-btn">
+                <i class="fa-solid fa-id-card"></i> Buat Profil Sekarang
+              </button>
+              <button type="button" class="btn btn-outline" id="hero-explore-btn">
+                <i class="fa-solid fa-users"></i> Jelajahi Mahasiswa
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-card-preview">
+            <div class="preview-header">
+              <span class="dot"></span>
+              <span>Ruang Profil Publik Mahasiswa</span>
+            </div>
+            <p>Kelola identitas akademik, riwayat pendidikan, keahlian, pengalaman organisasi, prestasi, sertifikat, dan portofolio dalam satu halaman profil yang dapat dibagikan.</p>
+            <ul class="hero-checklist">
+              <li><i class="fa-solid fa-circle-check"></i> Akun pribadi dengan hak edit &amp; hapus milik sendiri</li>
+              <li><i class="fa-solid fa-circle-check"></i> Pengaturan privasi untuk data kontak sensitif</li>
+              <li><i class="fa-solid fa-circle-check"></i> Pencarian &amp; filter berdasarkan universitas, prodi, dan angkatan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATISTIK -->
+      <div class="container stats-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div>
+            <div>
+              <strong id="stat-total-students">0</strong>
+              <span>Mahasiswa Terdaftar</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-university"></i></div>
+            <div>
+              <strong id="stat-total-universities">0</strong>
+              <span>Universitas</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-globe"></i></div>
+            <div>
+              <strong id="stat-total-published">0</strong>
+              <span>Profil Dipublikasikan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFIL MAHASISWA TERBARU -->
+      <div class="container latest-section">
+        <div class="section-head-row">
+          <div>
+            <span class="section-tag">Terbaru</span>
+            <h2>Profil Mahasiswa Terbaru</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="view-all-students-btn">
+            Lihat Semua <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="cards-grid" id="latest-profiles-grid"></div>
+      </div>
+    </section>
+
+    <!-- B. HALAMAN DAFTAR MAHASISWA -->
+    <section id="view-directory" class="view">
+      <div class="container page-block">
+        <div class="page-header">
+          <span class="section-tag">Direktori Publik</span>
+          <h1>Daftar Mahasiswa</h1>
+          <p>Telusuri profil mahasiswa yang telah dipublikasikan dari berbagai universitas, program studi, dan angkatan.</p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-name-input" placeholder="Cari berdasarkan nama mahasiswa atau keahlian..." />
+          </div>
+
+          <div class="filter-row">
+            <select id="filter-university" aria-label="Filter berdasarkan universitas">
+              <option value="">Semua Universitas</option>
+            </select>
+
+            <select id="filter-major" aria-label="Filter berdasarkan program studi">
+              <option value="">Semua Program Studi</option>
+            </select>
+
+            <select id="filter-batch" aria-label="Filter berdasarkan angkatan">
+              <option value="">Semua Angkatan</option>
+            </select>
+
+            <select id="sort-profiles" aria-label="Urutkan profil">
+              <option value="newest">Urutkan: Profil Terbaru</option>
+              <option value="name-asc">Urutkan: Nama (A – Z)</option>
+              <option value="name-desc">Urutkan: Nama (Z – A)</option>
+            </select>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="result-info" id="directory-result-count"></div>
+        <div class="cards-grid" id="directory-profiles-grid"></div>
+      </div>
+    </section>
+
+    <!-- C & E. HALAMAN BUAT / EDIT PROFIL MAHASISWA -->
+    <section id="view-editor" class="view">
+      <div class="container page-block">
+        <div class="page-header">
+          <span class="section-tag" id="editor-mode-tag">Formulir Profil</span>
+          <h1 id="editor-heading">Buat Profil Mahasiswa</h1>
+          <p id="editor-subtext">Lengkapi identitas pribadi, informasi akademik, keahlian, pengalaman, prestasi, sertifikat, dan portofolio Anda.</p>
+        </div>
+
+        <!-- Peringatan Jika Belum Login -->
+        <div class="notice-box" id="editor-auth-notice">
+          <i class="fa-solid fa-lock"></i>
+          <div>
+            <h3>Masuk atau Daftar Akun Mahasiswa Terlebih Dahulu</h3>
+            <p>Setiap mahasiswa memiliki akun sendiri agar hanya pemilik akun yang dapat mengedit atau menghapus profil miliknya.</p>
+            <div class="notice-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="notice-login-btn">Masuk Akun</button>
+              <button type="button" class="btn btn-outline btn-sm" id="notice-register-btn">Daftar Akun Baru</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="profile-form" class="editor-form hidden" novalidate>
+          <input type="hidden" id="profile-id" />
+
+          <!-- Status Publikasi & Kontrol Privasi -->
+          <div class="form-card highlight-card">
+            <div class="card-top-flex">
+              <div>
+                <h3><i class="fa-solid fa-shield-halved"></i> Status Publikasi &amp; Pengaturan Privasi</h3>
+                <p class="card-help">Data sensitif tidak ditampilkan secara publik secara otomatis kecuali Anda mengaktifkannya.</p>
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" id="field-is-published" checked />
+                <span>Publikasikan Profil ke Direktori</span>
+              </label>
+            </div>
+
+            <div class="privacy-grid">
+              <label class="checkbox-label">
+                <input type="checkbox" id="field-show-email" />
+                <span>Tampilkan Email secara publik</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="field-show-phone" />
+                <span>Tampilkan Nomor Telepon secara publik</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="field-show-address" />
+                <span>Tampilkan Alamat secara publik</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 1. IDENTITAS PRIBADI -->
+          <div class="form-card">
+            <h3><i class="fa-solid fa-user"></i> 1. Identitas Pribadi</h3>
+
+            <div class="photo-upload-row">
+              <img id="avatar-preview" src="https://placehold.co/160x160/dcfce7/14532d?text=Foto" alt="Pratinjau Foto Profil" class="avatar-preview" />
+              <div class="photo-upload-controls">
+                <label for="field-photo-file" class="btn btn-outline btn-sm">
+                  <i class="fa-solid fa-upload"></i> Unggah Foto Profil
+                </label>
+                <input type="file" id="field-photo-file" accept="image/*" hidden />
+                <button type="button" class="btn btn-ghost btn-sm" id="remove-photo-btn">Hapus Foto</button>
+                <small class="help-text">Format gambar (JPG, PNG, WEBP). Maksimal ukuran disarankan &lt; 800 KB.</small>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="field-fullname">Nama Lengkap <span class="req">*</span></label>
+                <input type="text" id="field-fullname" placeholder="Contoh: Raka Pratama" />
+                <small class="err" id="err-fullname"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-birthplace">Tempat Lahir <span class="req">*</span></label>
+                <input type="text" id="field-birthplace" placeholder="Contoh: Bandung" />
+                <small class="err" id="err-birthplace"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-birthdate">Tanggal Lahir <span class="req">*</span></label>
+                <input type="date" id="field-birthdate" />
+                <small class="err" id="err-birthdate"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-gender">Jenis Kelamin <span class="req">*</span></label>
+                <select id="field-gender">
+                  <option value="">Pilih Jenis Kelamin</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+                <small class="err" id="err-gender"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-email">Email <span class="req">*</span></label>
+                <input type="email" id="field-email" placeholder="nama@universitas.ac.id" />
+                <small class="err" id="err-email"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-phone">Nomor Telepon <span class="req">*</span></label>
+                <input type="tel" id="field-phone" placeholder="08xxxxxxxxxx" />
+                <small class="err" id="err-phone"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="field-address">Alamat <span class="req">*</span></label>
+              <input type="text" id="field-address" placeholder="Alamat domisili / kota" />
+              <small class="err" id="err-address"></small>
+            </div>
+          </div>
+
+          <!-- 2. IDENTITAS AKADEMIK -->
+          <div class="form-card">
+            <h3><i class="fa-solid fa-university"></i> 2. Identitas Akademik</h3>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="field-nim">NIM <span class="req">*</span></label>
+                <input type="text" id="field-nim" placeholder="Nomor Induk Mahasiswa" />
+                <small class="err" id="err-nim"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-university">Nama Universitas <span class="req">*</span></label>
+                <input type="text" id="field-university" placeholder="Contoh: Universitas Indonesia" />
+                <small class="err" id="err-university"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-faculty">Fakultas <span class="req">*</span></label>
+                <input type="text" id="field-faculty" placeholder="Contoh: Fakultas Ilmu Komputer" />
+                <small class="err" id="err-faculty"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-major">Program Studi <span class="req">*</span></label>
+                <input type="text" id="field-major" placeholder="Contoh: Sistem Informasi" />
+                <small class="err" id="err-major"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-semester">Semester <span class="req">*</span></label>
+                <input type="number" id="field-semester" min="1" max="14" placeholder="1 - 14" />
+                <small class="err" id="err-semester"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="field-batch">Tahun Angkatan <span class="req">*</span></label>
+                <input type="number" id="field-batch" min="2010" max="2030" placeholder="Contoh: 2024" />
+                <small class="err" id="err-batch"></small>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. INFORMASI TAMBAHAN, PENDIDIKAN, KEAHLIAN & DOKUMEN -->
+          <div class="form-card">
+            <h3><i class="fa-solid fa-layer-group"></i> 3. Profil Tambahan, Pendidikan &amp; Keahlian</h3>
+
+            <div class="form-group">
+              <label for="field-bio">Deskripsi Diri <span class="req">*</span></label>
+              <textarea id="field-bio" rows="3" placeholder="Ceritakan secara singkat latar belakang, fokus studi, dan tujuan akademik Anda."></textarea>
+              <small class="err" id="err-bio"></small>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="field-hobbies">Hobi (pisahkan dengan koma)</label>
+                <input type="text" id="field-hobbies" placeholder="Membaca, Menulis, Fotografi" />
+              </div>
+
+              <div class="form-group">
+                <label for="field-interests">Minat Bidang (pisahkan dengan koma)</label>
+                <input type="text" id="field-interests" placeholder="UI/UX Design, Pengembangan Web, Analisis Data" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="field-education">Riwayat Pendidikan</label>
+              <textarea id="field-education" rows="3" placeholder="Contoh:&#10;Perguruan Tinggi: Universitas ... (2024 - Sekarang)&#10;SMA/SMK: SMAN ... (2021 - 2024)"></textarea>
+            </div>
+
+            <!-- Manajemen Keahlian Dinamis (Tambah / Hapus) -->
+            <div class="form-group">
+              <label>Keahlian (Tambah atau Hapus)</label>
+              <div class="skill-adder">
+                <input type="text" id="skill-input" placeholder="Ketik keahlian, lalu klik Tambah (misal: HTML, Excel, Komunikasi)" />
+                <button type="button" class="btn btn-outline btn-sm" id="add-skill-btn">
+                  <i class="fa-solid fa-plus"></i> Tambah
+                </button>
+              </div>
+              <div class="tags-container" id="skills-tags-list"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="field-organization">Pengalaman Organisasi</label>
+              <textarea id="field-organization" rows="2" placeholder="Nama organisasi/kepanitiaan, jabatan, dan periode."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="field-achievements">Prestasi</label>
+              <textarea id="field-achievements" rows="2" placeholder="Penghargaan, lomba, beasiswa, atau capaian akademik."></textarea>
+            </div>
+          </div>
+
+          <!-- 4. SERTIFIKAT & PORTOFOLIO (UNGGAH FILE + TAUTAN) -->
+          <div class="form-card">
+            <h3><i class="fa-solid fa-folder-open"></i> 4. Sertifikat &amp; Portofolio</h3>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="field-cert-title">Judul Sertifikat</label>
+                <input type="text" id="field-cert-title" placeholder="Contoh: Sertifikat Pelatihan Web Dasar" />
+              </div>
+              <div class="form-group">
+                <label for="field-cert-file">Unggah File / Gambar Sertifikat</label>
+                <input type="file" id="field-cert-file" accept="image/*,.pdf" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="field-portfolio-title">Judul Proyek / Portofolio</label>
+                <input type="text" id="field-portfolio-title" placeholder="Contoh: Sistem Informasi Inventaris" />
+              </div>
+              <div class="form-group">
+                <label for="field-portfolio-file">Unggah Gambar / Dokumen Portofolio</label>
+                <input type="file" id="field-portfolio-file" accept="image/*,.pdf" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="field-portfolio-desc">Deskripsi Portofolio &amp; Tautan (GitHub / LinkedIn / Instagram)</label>
+              <textarea id="field-portfolio-desc" rows="2" placeholder="Ringkasan hasil karya serta tautan proyek atau media sosial."></textarea>
+            </div>
+          </div>
+
+          <!-- TOMBOL AKSI FORMULIR -->
+          <div class="form-actions-bar">
+            <button type="submit" class="btn btn-primary" id="save-profile-btn">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan Profil
+            </button>
+            <button type="button" class="btn btn-outline" id="update-profile-btn">
+              <i class="fa-solid fa-pen"></i> Perbarui Profil
+            </button>
+            <button type="button" class="btn btn-outline" id="preview-profile-btn">
+              <i class="fa-solid fa-eye"></i> Pratinjau Profil
+            </button>
+            <button type="button" class="btn btn-primary" id="publish-profile-btn">
+              <i class="fa-solid fa-upload"></i> Publikasikan Profil
+            </button>
+            <button type="button" class="btn btn-danger-outline hidden" id="delete-profile-btn">
+              <i class="fa-solid fa-trash"></i> Hapus Profil
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- D. HALAMAN DETAIL PROFIL MAHASISWA -->
+    <section id="view-detail" class="view">
+      <div class="container page-block">
+        <button type="button" class="btn btn-ghost btn-sm back-btn" id="back-to-directory-btn">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Mahasiswa
+        </button>
+        <div id="profile-detail-content"></div>
+      </div>
+    </section>
+
+    <!-- F. HALAMAN TENTANG -->
+    <section id="view-about" class="view">
+      <div class="container page-block">
+        <div class="page-header">
+          <span class="section-tag">Informasi Platform</span>
+          <h1>Tentang StudentProfile</h1>
+          <p>Platform umum berbasis web untuk membantu mahasiswa membangun identitas digital yang rapi, terstruktur, dan mudah diakses.</p>
+        </div>
+
+        <div class="about-sections-grid">
+          <article class="info-box">
+            <h2><i class="fa-solid fa-circle-info"></i> Pengertian &amp; Latar Belakang</h2>
+            <p>
+              <strong>StudentProfile</strong> adalah platform profil mahasiswa lintas universitas. Banyak mahasiswa memiliki aktivitas akademik, organisasi, keahlian, dan portofolio yang tersebar di berbagai berkas atau catatan terpisah. Platform ini menyatukannya dalam satu profil digital yang mudah dikelola dan ditelusuri.
+            </p>
+          </article>
+
+          <article class="info-box">
+            <h2><i class="fa-solid fa-bullseye"></i> Tujuan Platform</h2>
+            <p>
+              Memberikan ruang mandiri bagi mahasiswa untuk membuat, memperbarui, dan memublikasikan profil akademik serta portofolio secara terstandar, sekaligus memudahkan pengunjung meninjau profil mahasiswa berdasarkan universitas, program studi, atau angkatan.
+            </p>
+          </article>
+
+          <article class="info-box">
+            <h2><i class="fa-solid fa-compass"></i> Visi &amp; Misi</h2>
+            <p><strong>Visi:</strong> Menjadi wadah profil dan portofolio digital mahasiswa yang inklusif, tertata, dan mudah digunakan.</p>
+            <ul class="bullet-list">
+              <li>Menyediakan formulir profil dan pengelolaan dokumen yang sederhana.</li>
+              <li>Menjaga kontrol privasi agar data sensitif tidak terekspos tanpa izin pemilik akun.</li>
+              <li>Menyajikan direktori mahasiswa dengan fitur pencarian dan filter yang cepat.</li>
+            </ul>
+          </article>
+
+          <article class="info-box">
+            <h2><i class="fa-solid fa-users-gear"></i> Manfaat &amp; Target Pengguna</h2>
+            <p><strong>Target Pengguna:</strong> Mahasiswa aktif maupun lulusan dari berbagai universitas, fakultas, dan program studi, serta pengunjung yang ingin melihat profil publik.</p>
+            <p><strong>Manfaat:</strong> Mempermudah dokumentasi riwayat pendidikan, keahlian, prestasi, sertifikat, dan portofolio dalam satu tautan tampilan.</p>
+          </article>
+
+          <article class="info-box full-span">
+            <h2><i class="fa-solid fa-list-ol"></i> Cara Menggunakan Platform</h2>
+            <ol class="steps-list">
+              <li><strong>Daftar atau Masuk Akun:</strong> Buat akun mahasiswa baru atau masuk menggunakan akun yang sudah terdaftar.</li>
+              <li><strong>Isi &amp; Unggah Profil:</strong> Lengkapi identitas pribadi, informasi akademik, pendidikan, keahlian, pengalaman, prestasi, foto, sertifikat, dan portofolio.</li>
+              <li><strong>Atur Privasi &amp; Publikasikan:</strong> Pilih data kontak yang ingin ditampilkan secara publik, lalu simpan dan publikasikan profil.</li>
+              <li><strong>Jelajahi Direktori:</strong> Buka halaman <em>Daftar Mahasiswa</em> untuk mencari, menyaring, dan membuka halaman detail profil.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL LOGIN & REGISTRASI -->
+  <div class="modal" id="auth-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="auth-backdrop"></div>
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="auth-close" aria-label="Tutup modal"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login">Masuk</button>
+        <button type="button" class="auth-tab" id="tab-register">Daftar Akun</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email Akun</label>
+          <input type="email" id="login-email" placeholder="nama@universitas.ac.id" />
+          <small class="err" id="login-err"></small>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" placeholder="Masukkan kata sandi" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Masuk ke Akun</button>
+      </form>
+
+      <!-- Form Registrasi -->
+      <form id="register-form" class="auth-form hidden" novalidate>
+        <div class="form-group">
+          <label for="reg-name">Nama Lengkap</label>
+          <input type="text" id="reg-name" placeholder="Nama lengkap mahasiswa" />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="nama@universitas.ac.id" />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Kata Sandi (minimal 6 karakter)</label>
+          <input type="password" id="reg-password" placeholder="Buat kata sandi" />
+          <small class="err" id="reg-err"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Daftar Akun Mahasiswa</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PRATINJAU PROFIL -->
+  <div class="modal" id="preview-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="preview-backdrop"></div>
+    <div class="modal-box modal-wide">
+      <button type="button" class="modal-close" id="preview-close" aria-label="Tutup pratinjau"><i class="fa-solid fa-xmark"></i></button>
+      <div id="preview-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>StudentProfile</strong>
+        <p>Platform umum pembuatan, pengelolaan, dan penelusuran profil mahasiswa lintas universitas.</p>
+      </div>
+      <p class="footer-note">&copy; <span id="footer-year"></span> StudentProfile. Data tersimpan di browser lokal (localStorage) perangkat Anda.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
